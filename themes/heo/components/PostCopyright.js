@@ -5,8 +5,6 @@ import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
 import CONFIG from '../config'
 import NotByAI from '@/components/NotByAI'
-import LazyImage from '@/components/LazyImage'
-import PostReward from './PostReward'
 import { resolveArticleCopyrightText } from '@/lib/utils/articleCopyright'
 
 const CC_ICON_PATHS = {
@@ -39,11 +37,7 @@ export default function PostCopyright({ siteInfo, post }) {
   }, [router.asPath])
 
   const { locale } = useGlobal()
-  const author = siteConfig('AUTHOR')
-  const HEO_HERO_TITLE_3 = siteConfig('HEO_HERO_TITLE_3')
-  const homeHref = siteConfig('SUB_PATH', '') || '/about'
   const enableRSS = siteConfig('ENABLE_RSS')
-  const authorAvatar = siteInfo?.icon || siteInfo?.pageCover || '/favicon.svg'
   const copyrightText = resolveArticleCopyrightText({
     post,
     locale,
@@ -74,14 +68,6 @@ export default function PostCopyright({ siteInfo, post }) {
           </div>
 
           <div className='flex flex-wrap items-center justify-center gap-3 lg:flex-nowrap lg:justify-end lg:shrink-0'>
-            <PostReward />
-
-            <SmartLink
-              href={homeHref}
-              className='inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-blue-50/70 px-4 py-2 text-sm font-medium text-indigo-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300/80 hover:bg-blue-50 dark:border-blue-400/20 dark:bg-blue-400/[0.08] dark:hover:border-blue-300/35 dark:hover:bg-blue-400/[0.12]'>
-              <i className='fas fa-feather-pointed text-sm text-blue-400 dark:text-blue-500' />
-              <span>访问作者</span>
-            </SmartLink>
 
             {enableRSS && (
               <SmartLink
@@ -94,30 +80,7 @@ export default function PostCopyright({ siteInfo, post }) {
           </div>
         </div>
 
-        <div className='mt-5 grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.35fr)]'>
-          <div className='rounded-[1.45rem] border border-slate-200/75 bg-slate-50/72 p-4 dark:border-slate-700/50 dark:bg-slate-900/40'>
-            <div className='flex items-center gap-4'>
-              <div className='relative h-14 w-14 overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_10px_24px_rgba(15,23,42,0.08)] dark:border-white/8 dark:bg-slate-800 dark:shadow-[0_10px_24px_rgba(0,0,0,0.18)]'>
-                <LazyImage
-                  src={authorAvatar}
-                  className='h-full w-full object-cover'
-                  alt={author}
-                />
-              </div>
-              <div className='min-w-0 flex-1'>
-                <div className='text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-400'>
-                  Author
-                </div>
-                <div className='mt-1 truncate text-lg font-semibold text-slate-800 dark:text-slate-100'>
-                  {author}
-                </div>
-                <div className='mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400'>
-                  {HEO_HERO_TITLE_3}
-                </div>
-              </div>
-            </div>
-          </div>
-
+        <div className='mt-5'>
           <div className='grid gap-3 sm:grid-cols-2 sm:gap-4'>
             <a
               href='https://creativecommons.org/licenses/by-nc-nd/4.0/'

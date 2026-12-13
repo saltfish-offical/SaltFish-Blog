@@ -21,14 +21,12 @@ const SocialButton = () => {
   const ENABLE_RSS = siteConfig('ENABLE_RSS')
   const CONTACT_BILIBILI = siteConfig('CONTACT_BILIBILI')
   const CONTACT_YOUTUBE = siteConfig('CONTACT_YOUTUBE')
-  const CONTACT_DOUYIN =
-    process.env.NEXT_PUBLIC_CONTACT_DOUYIN || 'https://v.douyin.com/nDD4_ACPRiY'
-  const CONTACT_XIAOHONGSHU =
-    process.env.NEXT_PUBLIC_CONTACT_XIAOHONGSHU ||
-    'https://xhslink.cn/o/418LhmF376U'
+  // 抖音 / 小红书 / 微信：不再使用 HeoLume 作者的默认账号，
+  // 仅当站长自己配置了对应环境变量时才显示（站长要求去除多余社交入口）。
+  const CONTACT_DOUYIN = process.env.NEXT_PUBLIC_CONTACT_DOUYIN || ''
+  const CONTACT_XIAOHONGSHU = process.env.NEXT_PUBLIC_CONTACT_XIAOHONGSHU || ''
   const CONTACT_WECHAT_QRCODE =
-    process.env.NEXT_PUBLIC_CONTACT_WECHAT_QRCODE ||
-    'https://cdn.jsdmirror.com/gh/88lin/picx-images-hosting@master/qrcode.1ovwa0ke25.png'
+    process.env.NEXT_PUBLIC_CONTACT_WECHAT_QRCODE || ''
   const [showWechatQR, setShowWechatQR] = useState(false)
   const wechatWrapperRef = useRef(null)
 
