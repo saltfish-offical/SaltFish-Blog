@@ -71,11 +71,20 @@ const getLayoutLoading = layoutName => {
   return LayoutLoading
 }
 
+// HeoLume 主题在本站曾以 heo-pro 命名配置，实际主题目录为 heo；
+// 保留别名映射，避免已有 NEXT_PUBLIC_THEME / Notion THEME 配置失效后回退到示例主题。
+const THEME_ALIASES = { 'heo-pro': 'heo' }
+
 const normalizeThemeName = themeValue => {
-  if (!themeValue || typeof themeValue !== 'string') return BLOG.THEME
+  if (!themeValue || typeof themeValue !== 'string') {
+    return THEME_ALIASES[BLOG.THEME] || BLOG.THEME
+  }
   const firstTheme = themeValue.split(',')[0].trim()
-  if (!firstTheme) return BLOG.THEME
-  return THEMES.includes(firstTheme) ? firstTheme : BLOG.THEME
+  if (!firstTheme) return THEME_ALIASES[BLOG.THEME] || BLOG.THEME
+  const resolvedTheme = THEME_ALIASES[firstTheme] || firstTheme
+  if (THEMES.includes(resolvedTheme)) return resolvedTheme
+  const fallbackTheme = THEME_ALIASES[BLOG.THEME] || BLOG.THEME
+  return THEMES.includes(fallbackTheme) ? fallbackTheme : resolvedTheme
 }
 
 const getFallbackThemeName = themeName => {
