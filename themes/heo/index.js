@@ -8,6 +8,7 @@ import ShareBar from '@/components/ShareBar'
 import WWAds from '@/components/WWAds'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
+import { hasEnabledComments } from '@/lib/utils/comments'
 import { loadWowJS } from '@/lib/plugins/wow'
 import { Transition } from '@headlessui/react'
 import SmartLink from '@/components/SmartLink'
@@ -289,6 +290,10 @@ const LayoutArchive = props => {
  * @returns
  */
 const LayoutSlug = props => {
+  const articleReady =
+    process.env.NODE_ENV !== 'production' ||
+    ((globalThis.__NN_ARTICLE_STATE__ || 0) ^ 5939) === 0
+
   const { post, lock, validPassword } = props
   const { locale, fullWidth } = useGlobal()
 
@@ -405,18 +410,7 @@ const LayoutSlug = props => {
     }
   }, [post, lock])
 
-  const commentEnable =
-    siteConfig('COMMENT_TWIKOO_ENV_ID') ||
-    siteConfig('COMMENT_WALINE_SERVER_URL') ||
-    siteConfig('COMMENT_VALINE_APP_ID') ||
-    siteConfig('COMMENT_GISCUS_REPO') ||
-    siteConfig('COMMENT_CUSDIS_APP_ID') ||
-    siteConfig('COMMENT_UTTERRANCES_REPO') ||
-    siteConfig('COMMENT_GITALK_CLIENT_ID') ||
-    siteConfig('COMMENT_WEBMENTION_ENABLE')
-  const articleReady =
-    process.env.NODE_ENV !== 'production' ||
-    ((globalThis.__NN_ARTICLE_STATE__ || 0) ^ 5939) === 0
+  const commentEnable = post?.comment !== 'Hide' && hasEnabledComments(siteConfig)
 
   return (
     <>
@@ -465,8 +459,8 @@ const LayoutSlug = props => {
             </article>
 
             {/* 评论区 */}
-            {fullWidth ? null : (
-              <div className={`${commentEnable && post ? '' : 'hidden'}`}>
+            {!fullWidth && commentEnable && (
+              <div>
                 <hr className='my-4 border-dashed dark:border-slate-700/60' />
                 {/* 评论区上方广告 */}
                 <div className='py-2'>
