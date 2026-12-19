@@ -175,7 +175,7 @@ const SocialButton = () => {
             rel='noreferrer'
             title={'CSDN'}
             href={CONTACT_CSDN}>
-            <i className={`${iconClass} fab fa-csdn`} />
+            <i className='transform hover:scale-125 duration-150 fab fa-csdn dark:hover:text-indigo-400 hover:text-indigo-600' />
           </a>
         )}
         {CONTACT_JUEJIN && (
@@ -184,7 +184,7 @@ const SocialButton = () => {
             rel='noreferrer'
             title={'稀土掘金'}
             href={CONTACT_JUEJIN}>
-            <i className={`${iconClass} fab fa-juejin`} />
+            <i className='transform hover:scale-125 duration-150 fab fa-juejin dark:hover:text-indigo-400 hover:text-indigo-600' />
           </a>
         )}
         {CONTACT_TWITTER && (

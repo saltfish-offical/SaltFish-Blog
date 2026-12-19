@@ -112,7 +112,7 @@ const LayoutBase = props => {
         <div
           id='container-inner'
           className={`${HEO_HERO_BODY_REVERSE ? 'flex-row-reverse' : ''} w-full mx-auto lg:flex justify-center relative z-10`}>
-          <div className={`w-full h-auto ${className || ''}`}>
+          <div className={`w-full h-auto lg:max-w-3xl lg:mx-auto xl:max-w-none ${className || ''}`}>
             {/* 主区上部嵌入 */}
             {slotTop}
             {children}
@@ -518,7 +518,7 @@ const Layout404 = props => {
               <LazyImage
                 className='error-img h-60 md:h-full p-4'
                 src={
-                  'https://cdn.jsdmirror.com/gh/88lin/picx-images-hosting@master/6401a7906aa4a.gif'
+                  '/favicon.svg'
                 }
                 alt='页面未找到'></LazyImage>
 

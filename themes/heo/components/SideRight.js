@@ -5,6 +5,7 @@ import Card from './Card'
 import Catalog from './Catalog'
 import { InfoCard } from './InfoCard'
 import LatestPostsGroupMini from './LatestPostsGroupMini'
+import HotPostsCard from './HotPostsCard'
 import TagGroups from './TagGroups'
 import TouchMeCard from './TouchMeCard'
 
@@ -63,6 +64,9 @@ export default function SideRight(props) {
           }>
           <LatestPostsGroupMini {...props} />
         </div>
+
+        {/* 热门文章榜（桌面右侧栏，站内文章数据源） */}
+        <HotPostsCard {...props} />
 
         {rightAreaSlot}
 

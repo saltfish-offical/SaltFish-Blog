@@ -247,6 +247,8 @@ function TopGroup(props) {
       id='hero-right-wrapper'
       onMouseLeave={handleMouseLeave}
       className='flex-1 relative w-full'>
+      {/* 新版上线轮播：桌面覆盖推荐区，移动端在推荐区上方 */}
+      <TodayCard cRef={todayCardRef} post={topPosts?.[0]} siteInfo={siteInfo} />
       {/* 置顶推荐文章 */}
       <div
         id='top-group'
@@ -275,8 +277,6 @@ function TopGroup(props) {
           )
         })}
       </div>
-      {/* 一个大的跳转文章卡片 */}
-      <TodayCard cRef={todayCardRef} />
     </div>
   )
 }
@@ -337,7 +337,7 @@ function getTopPosts({ latestPosts, allNavPages }) {
  * 英雄区右侧，今日卡牌
  * @returns
  */
-function TodayCard({ cRef }) {
+function TodayCard({ cRef, post, siteInfo }) {
   const router = useRouter()
   const link = siteConfig('HEO_HERO_TITLE_LINK', null, CONFIG)
   const tips = siteConfig('HEO_HERO_TITLE_4', null, CONFIG)
@@ -353,6 +353,23 @@ function TodayCard({ cRef }) {
   const coverEnable = siteConfig('HEO_HERO_RECOMMEND_COVER_ENABLE', true, CONFIG)
   // 卡牌是否盖住下层，如果配置为false则默认不盖住
   const [isCoverUp, setIsCoverUp] = useState(coverEnable)
+  // 轮播：0=Hello 动画，1=真实最新文章；无文章时只有第一张
+  const [slide, setSlide] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const touchStartXRef = useRef(null)
+  const slideCount = post?.href ? 2 : 1
+  const autoplayMs = Number(
+    siteConfig('HEO_HOME_CAROUSEL_AUTOPLAY_MS', 6000, CONFIG)
+  )
+  useEffect(() => {
+    if (!isCoverUp || paused || slideCount < 2 || !autoplayMs) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const timer = setInterval(
+      () => setSlide(prev => (prev + 1) % slideCount),
+      autoplayMs
+    )
+    return () => clearInterval(timer)
+  }, [isCoverUp, paused, slideCount, autoplayMs])
 
   // 在加载遮罩刚好滑过卡片时启动，避免动画提前播放或露出后再等待。
   useEffect(() => {
@@ -439,8 +456,25 @@ function TodayCard({ cRef }) {
    * @param {*} e
    */
   function handleCardClick(e) {
+    if (slide === 1 && post?.href) {
+      router.push(post.href)
+      return
+    }
     if (!link) return
     router.push(link)
+  }
+  function handleTouchStart(e) {
+    touchStartXRef.current = e.touches?.[0]?.clientX ?? null
+    setPaused(true)
+  }
+  function handleTouchEnd(e) {
+    const startX = touchStartXRef.current
+    const endX = e.changedTouches?.[0]?.clientX
+    touchStartXRef.current = null
+    setPaused(false)
+    if (startX === null || endX === undefined || slideCount < 2) return
+    if (startX - endX > 40) setSlide(1)
+    else if (endX - startX > 40) setSlide(0)
   }
 
   // 如果配置为不显示遮罩，则不渲染TodayCard
@@ -451,9 +485,15 @@ function TodayCard({ cRef }) {
   return (
     <div
       id='today-card'
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       className={`${
         isCoverUp ? ' ' : 'pointer-events-none'
-      } overflow-hidden absolute hidden xl:flex flex-1 flex-col h-full top-0 w-full`}>
+      } overflow-hidden relative flex flex-1 flex-col h-44 mb-3 xl:absolute xl:h-full xl:mb-0 top-0 w-full`}>
       <div
         id='card-body'
         onClick={handleCardClick}
@@ -466,7 +506,19 @@ function TodayCard({ cRef }) {
           ref={coverContainerRef}
           id='today-card-cover'
           className='today-card-cover absolute inset-0'>
-          {isAnimatedHelloCover ? (
+          {slide === 1 && post?.href ? (
+            <>
+              {(post.pageCoverThumbnail || post.pageCover || siteInfo?.pageCover) && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={post.pageCoverThumbnail || post.pageCover || siteInfo?.pageCover}
+                  alt={post.title || ''}
+                  className='absolute inset-0 h-full w-full object-cover opacity-70'
+                />
+              )}
+              <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent' />
+            </>
+          ) : isAnimatedHelloCover ? (
             <HelloCover
               play={isHelloPlaying}
               title={title || 'hero recommend cover'}
@@ -484,10 +536,35 @@ function TodayCard({ cRef }) {
         <div
           id='today-card-info'
           className='absolute left-8 bottom-8 z-[2] max-w-[60%]'>
-          <div id='today-card-tips'>{tips}</div>
-          <div id='today-card-title'>{title}</div>
+          <div id='today-card-tips'>{slide === 1 ? '最新文章' : tips}</div>
+          <div id='today-card-title' className='line-clamp-2'>
+            {slide === 1 ? post?.title : title}
+          </div>
+          {slide === 1 && post?.summary && (
+            <div className='mt-1 line-clamp-2 text-sm text-white/85'>
+              {post.summary}
+            </div>
+          )}
         </div>
 
+        {slideCount > 1 && isCoverUp && (
+          <div className='absolute left-8 top-6 z-[5] flex items-center gap-2'>
+            {[0, 1].map(index => (
+              <button
+                key={index}
+                type='button'
+                aria-label={index === 0 ? 'Hello 动画' : '最新文章'}
+                onClick={e => {
+                  e.stopPropagation()
+                  setSlide(index)
+                }}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  slide === index ? 'w-6 bg-white' : 'w-2 bg-white/50'
+                }`}
+              />
+            ))}
+          </div>
+        )}
         {/* 查看更多的按钮 */}
         <div
           onClick={handleClickShowMore}

@@ -7,10 +7,12 @@ import { siteConfig } from '@/lib/config'
  * @returns
  */
 export function AnalyticsCard(props) {
-  const targetDate = new Date(siteConfig('HEO_SITE_CREATE_TIME', null, CONFIG))
+  const createTime = siteConfig('HEO_SITE_CREATE_TIME', null, CONFIG)
+  const targetDate = createTime ? new Date(createTime) : null
   const today = new Date()
-  const diffTime = today.getTime() - targetDate.getTime() // 获取两个日期之间的毫秒数差值
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) // 将毫秒数差值转换为天数差值
+  const diffDays = targetDate && !Number.isNaN(targetDate.getTime())
+    ? Math.ceil((today.getTime() - targetDate.getTime()) / (1000 * 60 * 60 * 24))
+    : null
   const postCountTitle = siteConfig('HEO_POST_COUNT_TITLE', null, CONFIG)
   const siteTimeTitle = siteConfig('HEO_SITE_TIME_TITLE', null, CONFIG)
   const siteVisitTitle = siteConfig('HEO_SITE_VISIT_TITLE', null, CONFIG)
@@ -25,12 +27,14 @@ export function AnalyticsCard(props) {
                     <div>{postCount}</div>
                 </div>
             </div>
+            {diffDays !== null && (
             <div className='inline'>
                 <div className='flex justify-between'>
                     <div>{siteTimeTitle}</div>
                     <div>{diffDays} 天</div>
                 </div>
             </div>
+            )}
             <div className='hidden busuanzi_container_site_pv'>
                 <div className='flex justify-between'>
                     <div>{siteVisitTitle}</div>

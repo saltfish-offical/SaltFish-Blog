@@ -104,10 +104,8 @@ const Style = () => {
 
       /* 鼠标样式 */
       body {
-        cursor: url('https://cdn.jsdmirror.com/gh/88lin/picx-images-hosting@master/shubiao/Normal.svg'), default;
       }
       a, img, button, [role='button'] {
-        cursor: url('https://cdn.jsdmirror.com/gh/88lin/picx-images-hosting@master/shubiao/Link.svg'), pointer;
       }
 
       /* 滚动条样式 */
@@ -1834,7 +1832,31 @@ const Style = () => {
           transition: none;
         }
       }
-      `}</style>
+      
+      /* Liquid Glass（克制版）：仅导航胶囊/悬浮按钮/重要卡片，不玻璃化正文 */
+      #theme-heo .heo-glass {
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: saturate(160%) blur(18px);
+        -webkit-backdrop-filter: saturate(160%) blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 8px 24px rgba(15,23,42,0.08);
+      }
+      html.dark #theme-heo .heo-glass {
+        background: rgba(30, 30, 30, 0.55);
+        border-color: rgba(255, 255, 255, 0.14);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 24px rgba(0,0,0,0.25);
+      }
+      @media (hover: none) {
+        #theme-heo .heo-glass { backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); }
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        #theme-heo .heo-glass { background: #ffffff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        html.dark #theme-heo .heo-glass { background: #1e1e1e; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #theme-heo .heo-carousel-track { transition: none !important; }
+      }
+`}</style>
     </>
   )
 }

@@ -58,7 +58,7 @@ const Footer = () => {
             <div className='inline-flex items-center gap-1.5 mr-2'>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src='https://cdn.jsdmirror.com/gh/88lin/picx-images-hosting@master/icon120.5xb0hthnf2.webp'
+                src='/favicon.ico'
                 style={{ width: '20px', height: '20px' }}
                 alt='萌ICP备案图标'
                 loading='lazy'
