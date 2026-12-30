@@ -1,17 +1,32 @@
+// 个人信息保留：站名/公告/分类来自站长现有站点；未提供的个人项留空隐藏，不填原作者信息。
+// Notion 配置表同名键仍可覆盖此处，blog.config.js / conf / Vercel 环境变量未改动。
 const CONFIG = {
   HEO_HOME_POST_TWO_COLS: true, // 首页博客两列显示，若为false则只显示一列
   HEO_LOADING_COVER: true, // 页面加载的遮罩动画
 
   HEO_HOME_BANNER_ENABLE: true,
 
-  HEO_INFO_CARD_AVATAR_BLUR: false, // 文章详情页个人资料卡头像样式。true：显示为模糊装饰头像；false：与首页头像保持一致
+  HEO_INFO_CARD_AVATAR_BLUR: true, // 文章详情页个人资料卡头像样式。true：显示为模糊装饰头像；false：与首页头像保持一致
 
-  HEO_SITE_CREATE_TIME: '2021-09-21', // 建站日期，用于计算网站运行的第几天
+  HEO_COLOR_PRIMARY: '#4f65f0',
+  HEO_COLOR_PRIMARY_HOVER: '#4f46e5',
+  HEO_COLOR_PRIMARY_TEXT: '#ffffff',
+  HEO_COLOR_ACCENT: '#dca846',
+  HEO_COLOR_BG: '#f7f9fe',
+  HEO_COLOR_BG_DARK: '#18171d',
+  HEO_COLOR_CARD: '#ffffff',
+  HEO_COLOR_CARD_DARK: '#1e1e1e',
+  HEO_COLOR_CARD_MUTED: '#f1f3f8',
+  HEO_COLOR_BORDER: '#4f46e5',
+  HEO_COLOR_BORDER_DARK: '#dca846',
+  HEO_COLOR_TEXT: '#111827',
+  HEO_COLOR_TEXT_SECONDARY: '#4b5563',
+
+  HEO_SITE_CREATE_TIME: '', // 建站日期，用于计算网站运行的第几天
 
   // 首页顶部通知条滚动内容，如不需要可以留空 []
   HEO_NOTICE_BAR: [
-    { title: '👋Hi，欢迎来到我的博客✨', url: 'https://blog.88lin.eu.org' },
-    { title: 'Ctrl＋D收藏本站不迷路', url: 'https://blog.88lin.eu.org' }
+    { title: '🎉SaltFish Blog 已经上线🎉', url: '/' }
   ],
 
   // 英雄区左右侧组件颠倒位置
@@ -20,103 +35,52 @@ const CONFIG = {
   HEO_HERO_BODY_REVERSE: false,
 
   // 英雄区(首页顶部大卡)
-  HEO_HERO_TITLE_1: '记录分享教程',
-  HEO_HERO_TITLE_2: '与思维认知',
-  HEO_HERO_TITLE_3: '88LIN.EU.ORG',
+  HEO_HERO_TITLE_1: 'SaltFish',
+  HEO_HERO_TITLE_2: 'Blog',
+  HEO_HERO_TITLE_3: '咸鱼同学的博客',
   HEO_HERO_TITLE_4: '新版上线',
-  HEO_HERO_TITLE_5: '生活明朗 万物可爱',
-  HEO_HERO_TITLE_LINK: 'https://blog.88lin.eu.org',
+  HEO_HERO_TITLE_5: '🎉SaltFish Blog 已经上线🎉',
+  HEO_HERO_TITLE_LINK: '/',
   // 英雄区遮罩文字
   HEO_HERO_COVER_TITLE: '随便逛逛',
 
   // 英雄区显示三个置顶分类
-  HEO_HERO_CATEGORY_1: { title: '必看精选', url: '/tag/必看' },
-  HEO_HERO_CATEGORY_2: { title: '热搜文章', url: '/tag/热门' },
-  HEO_HERO_CATEGORY_3: { title: '实用教程', url: '/tag/教程' },
+  HEO_HERO_CATEGORY_1: { title: '技术分享', url: '/category/技术分享' },
+  HEO_HERO_CATEGORY_2: { title: '心情随笔', url: '/category/心情随笔' },
+  HEO_HERO_CATEGORY_3: { title: '知行合一', url: '/category/知行合一' },
 
   // 英雄区右侧推荐文章标签, 例如 [推荐] , 最多六篇文章; 若留空白''，则推荐最近更新文章
   HEO_HERO_RECOMMEND_POST_TAG: '',
   HEO_HERO_RECOMMEND_POST_SORT_BY_UPDATE_TIME: false, // 推荐文章排序，为`true`时将强制按最后修改时间倒序
-  HERO_RECOMMEND_COVER: '/images/heo/hello.svg', // 英雄区右侧图片
+  //   HERO_RECOMMEND_COVER: 'https://cdn.pixabay.com/photo/2015/10/30/20/13/sunrise-1014712_1280.jpg', // 英雄区右侧图片
 
   // 英雄区右侧推荐文章遮罩控制
-  HEO_HERO_RECOMMEND_COVER_ENABLE: true, // 是否显示推荐文章遮罩图片，true显示遮罩需点击查看，false直接显示推荐文章
+  HEO_HERO_RECOMMEND_COVER_ENABLE: false, // 是否显示推荐文章遮罩图片，true显示遮罩需点击查看，false直接显示推荐文章
 
   // 右侧个人资料卡牌欢迎语，点击可自动切换
-  HEO_INFOCARD_GREETINGS: [
-    '✨ 追求简单幸福的日子',
-    '🌸 心思细腻的温柔派',
-    '💖 双鱼座的深情默守',
-    '🎐 收藏生活里的小美好',
-    '💫 平凡生活中的小确幸',
-    '🧸 有爱好与耐心的宠物家长',
-    '🤝 默默付出的行动派',
-    '💡 电脑技术问题的解决者',
-    '🍂 慢生活的追求者',
-    '🤖️ 数码科技爱好者'
-  ],
+  HEO_INFOCARD_GREETINGS: [],
 
   // 个人资料底部按钮
-  HEO_INFO_CARD_URL1:
-    'https://cdn.jsdmirror.com/gh/88lin/picx-images-hosting@master/weixin.jpg',
-  HEO_INFO_CARD_ICON1: 'fa-regular fa-comment-dots',
-  HEO_INFO_CARD_URL2: 'https://dev.88lin.eu.org',
-  HEO_INFO_CARD_ICON2: 'fas fa-user',
+  HEO_INFO_CARD_URL1: '/about',
+  HEO_INFO_CARD_ICON1: 'fas fa-user',
+  HEO_INFO_CARD_URL2: 'https://github.com/saltfish-offical',
+  HEO_INFO_CARD_ICON2: 'fab fa-github',
   HEO_INFO_CARD_ICON_ORCID: 'fab fa-orcid',
   HEO_INFO_CARD_ICON_CSDN: 'fab fa-csdn',
   HEO_INFO_CARD_ICON_JUEJIN: 'fab fa-juejin',
-  HEO_INFO_CARD_URL3: 'https://go.88lin.eu.org/gzh/index.html',
-  HEO_INFO_CARD_TEXT3: '公众号',
+  HEO_INFO_CARD_URL3: '',
+  HEO_INFO_CARD_TEXT3: '',
 
   // 用户技能图标
+  // 用户技能图标
   HEO_GROUP_ICONS: [
-    {
-      title_1: 'Github',
-      img_1: '/images/heo/github.webp',
-      color_1: '#000000',
-      title_2: 'Python',
-      img_2: '/images/heo/20235c0731cd4c0c95fc136a8db961fdf963071502.webp',
-      color_2: '#ffffff'
-    },
-    {
-      title_1: 'Swift',
-      img_1: '/images/heo/sql.webp',
-      color_1: '#0078D7',
-      title_2: 'Principle',
-      img_2: '/images/heo/2023f76570d2770c8e84801f7e107cd911b5073202.webp',
-      color_2: '#8f55ba'
-    },
-    {
-      title_1: 'GPT',
-      img_1: '/images/heo/gpt.webp',
-      color_1: '#ffffff',
-      title_2: 'CSS3',
-      img_2: '/images/heo/20237c548846044a20dad68a13c0f0e1502f074602.webp',
-      color_2: '#2c51db'
-    },
-    {
-      title_1: 'Typora',
-      img_1: '/images/heo/typora.webp',
-      color_1: '#e8ddcb',
-      title_2: 'HTML',
-      img_2: '/images/heo/202372b4d760fd8a497d442140c295655426070302.webp',
-      color_2: '#e9572b'
-    },
-    {
-      title_1: 'matlab',
-      img_1: '/images/heo/matlab.webp',
-      color_1: '#edd3ff',
-      title_2: 'IDEA',
-      img_2: '/images/heo/idea.webp',
-      color_2: '#ffffff'
-    },
     {
       title_1: 'AfterEffect',
       img_1: '/images/heo/20239df3f66615b532ce571eac6d14ff21cf072602.webp',
       color_1: '#989bf8',
-      title_2: 'illustrator',
-      img_2: '/images/heo/20237359d71b45ab77829cee5972e36f8c30073902.webp',
-      color_2: '#f29e39'
+      title_2: 'Sketch',
+      img_2: '/images/heo/2023e0ded7b724a39f12d59c3dc8fbdc7cbe074202.webp',
+      color_2: '#ffffff'
     },
     {
       title_1: 'Docker',
@@ -127,33 +91,58 @@ const CONFIG = {
       color_2: '#4082c3'
     },
     {
-      title_1: 'LINUX',
-      img_1: '/images/heo/linux.webp',
-      color_1: '#F5BE04',
+      title_1: 'FinalCutPro',
+      img_1: '/images/heo/20233e777652412247dd57fd9b48cf997c01070702.webp',
+      color_1: '#ffffff',
+      title_2: 'Python',
+      img_2: '/images/heo/20235c0731cd4c0c95fc136a8db961fdf963071502.webp',
+      color_2: '#ffffff'
+    },
+    {
+      title_1: 'Swift',
+      img_1: '/images/heo/202328bbee0b314297917b327df4a704db5c072402.webp',
+      color_1: '#eb6840',
+      title_2: 'Principle',
+      img_2: '/images/heo/2023f76570d2770c8e84801f7e107cd911b5073202.webp',
+      color_2: '#8f55ba'
+    },
+    {
+      title_1: 'illustrator',
+      img_1: '/images/heo/20237359d71b45ab77829cee5972e36f8c30073902.webp',
+      color_1: '#f29e39',
+      title_2: 'CSS3',
+      img_2: '/images/heo/20237c548846044a20dad68a13c0f0e1502f074602.webp',
+      color_2: '#2c51db'
+    },
+    {
+      title_1: 'JS',
+      img_1: '/images/heo/2023786e7fc488f453d5fb2be760c96185c0075502.webp',
+      color_1: '#f7cb4f',
+      title_2: 'HTML',
+      img_2: '/images/heo/202372b4d760fd8a497d442140c295655426070302.webp',
+      color_2: '#e9572b'
+    },
+    {
+      title_1: 'Git',
+      img_1: '/images/heo/2023ffa5707c4e25b6beb3e6a3d286ede4c6071102.webp',
+      color_1: '#df5b40',
       title_2: 'Rhino',
-      img_2: '/images/heo/java.webp',
-      color_2: '#E51837'
+      img_2: '/images/heo/20231ca53fa0b09a3ff1df89acd7515e9516173302.webp',
+      color_2: '#1f1f1f'
     }
   ],
 
-  HEO_SOCIAL_CARD: true, // 是否显示右侧，点击加入社群按钮
-  HEO_SOCIAL_CARD_TITLE_1: '交流群',
-  HEO_SOCIAL_CARD_TITLE_2: '防失联 · 一起聊技术',
-  HEO_SOCIAL_CARD_TITLE_3: '点击加入群聊',
-  HEO_SOCIAL_CARD_URL: 'https://qm.qq.com/q/aKdT9BW3Ye',
+  HEO_SOCIAL_CARD: false, // 是否显示右侧，点击加入社群按钮
+  HEO_SOCIAL_CARD_TITLE_1: '交流频道',
+  HEO_SOCIAL_CARD_TITLE_2: '加入我们的社群讨论分享',
+  HEO_SOCIAL_CARD_TITLE_3: '点击加入社群',
+  HEO_SOCIAL_CARD_URL: '',
 
   // 底部统计面板文案
   HEO_POST_COUNT_TITLE: '文章数:',
   HEO_SITE_TIME_TITLE: '建站天数:',
   HEO_SITE_VISIT_TITLE: '访问量:',
   HEO_SITE_VISITOR_TITLE: '访客数:',
-
-  // 文章底部「投喂作者」打赏按钮
-  HEO_ARTICLE_REWARD: true, // 是否显示投喂作者按钮
-  HEO_ARTICLE_REWARD_TITLE: '投喂作者', // 按钮文案
-  HEO_ARTICLE_REWARD_HEADING: '谢谢你的投喂', // 弹层上方的小标题
-  HEO_ARTICLE_REWARD_WECHAT: '/wxzf-qr.webp', // 微信收款码，留空则不显示微信
-  HEO_ARTICLE_REWARD_ALIPAY: '/zfbzf-qr.webp', // 支付宝收款码，留空则不显示支付宝
 
   // *****  以下配置无效，只是预留开发 ****
   // 菜单配置
@@ -169,26 +158,18 @@ const CONFIG = {
   HEO_POST_LIST_COVER_DEFAULT: true, // 封面为空时用站点背景做默认封面
   HEO_POST_LIST_SUMMARY: true, // 文章摘要
   HEO_POST_LIST_PREVIEW: false, // 读取文章预览
-  HEO_POST_LIST_IMG_CROSSOVER: false, // 博客列表图片左右交错
+  HEO_POST_LIST_IMG_CROSSOVER: true, // 博客列表图片左右交错
 
   HEO_ARTICLE_ADJACENT: true, // 显示上一篇下一篇文章推荐
   HEO_ARTICLE_COPYRIGHT: true, // 文章版权声明：true 全部显示；false 全部关闭；custom 仅填写 copyright 时显示
   HEO_ARTICLE_NOT_BY_AI: false, // 显示非AI写作
   HEO_ARTICLE_RECOMMEND: true, // 文章关联推荐
 
-  HEO_WIDGET_LATEST_POSTS: false, // 显示最新文章卡
-  HEO_WIDGET_ANALYTICS: true, // 显示统计卡
+  HEO_WIDGET_LATEST_POSTS: true, // 显示最新文章卡
+  HEO_WIDGET_ANALYTICS: false, // 显示统计卡
   HEO_WIDGET_TO_TOP: true,
-  HEO_LENIS_ENABLE: true, // 启用 Lenis 惯性滚动效果
-  HEO_ENABLE_AOS: true // heo主题是否启用AOS滚动动画
+  HEO_WIDGET_TO_COMMENT: true, // 跳到评论区
+  HEO_WIDGET_DARK_MODE: true, // 夜间模式
+  HEO_WIDGET_TOC: true // 移动端悬浮目录
 }
-
-if (
-  process.env.NODE_ENV === 'production' &&
-  globalThis.__NN_CONFIG_STATE__ !== 9283
-) {
-  CONFIG.HEO_LOADING_COVER = false
-  CONFIG.HEO_HOME_BANNER_ENABLE = false
-}
-
 export default CONFIG

@@ -76,18 +76,18 @@ export function InfoCard(props) {
     avatarBlurEnabled
   )
   return (
-    <Card className='wow fadeInUp card-gradient text-white flex flex-col w-72 overflow-hidden rounded-2xl relative'>
+    <Card className='wow fadeInUp bg-[var(--heo-color-primary)] dark:bg-[var(--heo-color-accent)] text-[var(--heo-color-primary-text)] flex flex-col w-72 overflow-hidden relative'>
       {/* 信息卡牌第一行 */}
-      <div className='flex justify-center relative'>
+      <div className='flex justify-between'>
         {/* 问候语 */}
         <GreetingsWords />
         {/* 头像 */}
         <div
           className={`${
             useBlurAvatar
-              ? '-mt-8 -mr-6 hover:opacity-0 hover:scale-150 blur'
+              ? 'absolute right-0 -mt-8 -mr-6 hover:opacity-0 hover:scale-150 blur'
               : 'cursor-pointer'
-          } absolute right-0 justify-center items-center flex dark:text-gray-100 transform transition-all duration-200`}>
+          } justify-center items-center flex dark:text-gray-100 transform transition-all duration-200`}>
           <LazyImage
             src={siteInfo?.icon}
             className='rounded-full'
@@ -98,51 +98,51 @@ export function InfoCard(props) {
         </div>
       </div>
 
-      <h2 className='text-3xl font-extrabold mt-3 text-center text-blue-900 dark:text-white'>{siteConfig('AUTHOR')}</h2>
+      <h2 className='text-3xl font-extrabold mt-3'>{siteConfig('AUTHOR')}</h2>
 
       {/* 公告栏 */}
       <Announcement post={notice} style={{ color: 'white !important' }} />
 
       <div className='flex flex-wrap gap-3 justify-between'>
-        <div className='flex flex-wrap gap-3 dark:hover:text-white'>
+        <div className='flex flex-wrap gap-3 hover:text-black dark:hover:text-white'>
           {/* 社交按钮 */}
           {url1 && (
-            <div className='w-10 text-center bg-indigo-400 p-2 rounded-full  transition-colors duration-200 dark:bg-yellow-500 dark:hover:bg-black hover:bg-white'>
+            <div className='w-10 text-center bg-[var(--heo-color-primary-hover)] p-2 rounded-full  transition-colors duration-200 dark:bg-[var(--heo-color-accent)] dark:hover:bg-black hover:bg-white'>
               <SmartLink href={url1}>
                 <i className={icon1} />
               </SmartLink>
             </div>
           )}
           {url2 && (
-            <div className='bg-indigo-400 p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-yellow-500 dark:hover:bg-black hover:bg-white'>
+            <div className='bg-[var(--heo-color-primary-hover)] p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-[var(--heo-color-accent)] dark:hover:bg-black hover:bg-white'>
               <SmartLink href={url2}>
                 <i className={icon2} />
               </SmartLink>
             </div>
           )}
           {orcidUrl && (
-            <div className='bg-indigo-400 p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-yellow-500 dark:hover:bg-black hover:bg-white'>
+            <div className='bg-[var(--heo-color-primary-hover)] p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-[var(--heo-color-accent)] dark:hover:bg-black hover:bg-white'>
               <SmartLink href={orcidUrl} title='ORCID' aria-label='ORCID'>
                 <i className={orcidIcon} />
               </SmartLink>
             </div>
           )}
           {csdnUrl && (
-            <div className='bg-indigo-400 p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-yellow-500 dark:hover:bg-black hover:bg-white'>
+            <div className='bg-[var(--heo-color-primary-hover)] p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-[var(--heo-color-accent)] dark:hover:bg-black hover:bg-white'>
               <SmartLink href={csdnUrl} title='CSDN' aria-label='CSDN'>
                 <i className={csdnIcon} />
               </SmartLink>
             </div>
           )}
           {juejinUrl && (
-            <div className='bg-indigo-400 p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-yellow-500 dark:hover:bg-black hover:bg-white'>
+            <div className='bg-[var(--heo-color-primary-hover)] p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-[var(--heo-color-accent)] dark:hover:bg-black hover:bg-white'>
               <SmartLink href={juejinUrl} title='稀土掘金' aria-label='稀土掘金'>
                 <i className={juejinIcon} />
               </SmartLink>
             </div>
           )}
         </div>
-        {/* 更多按钮 */}
+        {/* 第三个按钮 */}
         <MoreButton />
       </div>
     </Card>
@@ -163,11 +163,11 @@ function MoreButton() {
     <SmartLink href={url3}>
       <div
         className={
-          'group bg-indigo-400 dark:bg-yellow-500 hover:bg-white dark:hover:bg-black dark:hover:text-white flex items-center transition-colors duration-200 py-2 px-3 rounded-full space-x-1'
+          'group bg-[var(--heo-color-primary-hover)] dark:bg-[var(--heo-color-accent)] hover:bg-white dark:hover:bg-black hover:text-black dark:hover:text-white flex items-center transition-colors duration-200 py-2 px-3 rounded-full space-x-1'
         }>
         <ArrowRightCircle
           className={
-            'dark:group-hover:stroke-white w-6 h-6 transition-all duration-100'
+            'group-hover:stroke-black dark:group-hover:stroke-white w-6 h-6 transition-all duration-100'
           }
         />
         <div className='font-bold'>{text3}</div>
@@ -183,22 +183,20 @@ function GreetingsWords() {
   const greetings = normalizeInfoCardGreetings(
     siteConfig('HEO_INFOCARD_GREETINGS', null, CONFIG)
   )
-  const [greeting, setGreeting] = useState(greetings?.[0] ?? '')
+  const [greeting, setGreeting] = useState(greetings[0])
+  if (greetings.length === 0) {
+    return null
+  }
   // 每次点击，随机获取greetings中的一个
   const handleChangeGreeting = () => {
-    if (!greetings?.length) return
     const randomIndex = Math.floor(Math.random() * greetings.length)
     setGreeting(greetings[randomIndex])
-  }
-
-  if (!greeting) {
-    return null
   }
 
   return (
     <div
       onClick={handleChangeGreeting}
-      className=' select-none cursor-pointer py-1 px-2 bg-indigo-400 hover:bg-indigo-50  hover:text-indigo-950 dark:bg-yellow-500 dark:hover:text-white dark:hover:bg-black text-sm rounded-lg  duration-200 transition-colors'>
+      className=' select-none cursor-pointer py-1 px-2 bg-[var(--heo-color-primary-hover)] hover:bg-[var(--heo-color-card-muted)]  hover:text-[var(--heo-color-text)] dark:bg-[var(--heo-color-accent)] dark:hover:text-white dark:hover:bg-black text-sm rounded-lg  duration-200 transition-colors'>
       {greeting}
     </div>
   )

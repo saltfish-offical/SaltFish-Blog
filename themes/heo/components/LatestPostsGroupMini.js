@@ -38,19 +38,18 @@ export default function LatestPostsGroupMini({ latestPosts, siteInfo }) {
             title={post.title}
             href={post?.href}
             passHref
-            className={`group flex min-h-[3.35rem] items-start rounded-[1rem] px-[0.6rem] py-[0.55rem] transition-all duration-200 border
-              ${selected
-                ? 'translate-y-[-1px] bg-[#ebf4ff] border-[#60a5fa] shadow-[0_12px_28px_rgba(59,130,246,0.13)] dark:bg-[#60a5fa1f] dark:border-[#60a5fa66] dark:shadow-[0_6px_16px_rgba(37,99,235,0.12)]'
-                : 'bg-transparent border-transparent hover:translate-y-[-1px] hover:bg-[#ebf4ff] hover:border-[#93c5fd] hover:shadow-[0_10px_24px_rgba(59,130,246,0.08)] dark:hover:bg-[#60a5fa1f] dark:hover:border-[#60a5fa40]'
-              }`}
-          >
+            className={'my-3 flex'}>
+            <div className='w-20 h-14 overflow-hidden relative'>
+              <LazyImage
+                src={`${headerImage}`}
+                className='object-cover w-full h-full rounded-lg'
+              />
+            </div>
             <div
               className={
-                (selected
-                  ? ' text-indigo-600 dark:text-[#93c5fd] '
-                  : 'dark:text-gray-200') +
-                ' text-sm overflow-x-hidden hover:text-indigo-600 px-2 duration-200 w-full rounded ' +
-                ' hover:text-indigo-400 dark:hover:text-[#93c5fd] cursor-pointer items-center flex'
+                (selected ? ' text-[var(--heo-color-primary)] ' : 'dark:text-gray-200') +
+                ' text-sm overflow-x-hidden hover:text-[var(--heo-color-primary)] px-2 duration-200 w-full rounded ' +
+                ' dark:hover:text-[var(--heo-color-accent)] cursor-pointer items-center flex'
               }>
               <div>
                 <div className='line-clamp-2 menu-link'>{post.title}</div>
