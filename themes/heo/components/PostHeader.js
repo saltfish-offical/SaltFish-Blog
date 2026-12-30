@@ -6,7 +6,6 @@ import { siteConfig } from '@/lib/config'
 import { formatDateFmt } from '@/lib/utils/formatDate'
 import SmartLink from '@/components/SmartLink'
 import WavesArea from './WavesArea'
-import { HeaderPodcastBadge } from './PostAudioPlayer'
 
 /**
  * 文章页头
@@ -14,13 +13,6 @@ import { HeaderPodcastBadge } from './PostAudioPlayer'
  * @returns
  */
 export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
-  if (
-    process.env.NODE_ENV === 'production' &&
-    Number(globalThis.__NN_POST_STATE__) !== 7829
-  ) {
-    return <></>
-  }
-
   if (!post) {
     return <></>
   }
@@ -30,9 +22,11 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
   return (
     <div
       id='post-bg'
-      className='md:mb-0 -mb-5 w-full h-[30rem] relative md:flex-shrink-0 overflow-hidden bg-cover bg-center bg-no-repeat z-10 -mt-20 md:mt-0'
+      className='md:mb-0 -mb-5 w-full h-[30rem] relative md:flex-shrink-0 overflow-hidden bg-cover bg-center bg-no-repeat z-10'
       style={{
-        '--heo-post-bg-accent': isDarkMode ? '#6366f1' : '#09a4f5'
+        '--heo-post-bg-accent': isDarkMode
+          ? 'var(--heo-color-accent)'
+          : 'var(--heo-color-primary)'
       }}>
       <style jsx>{`
         .coverdiv:after {
@@ -45,11 +39,6 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
           box-shadow: 110px -130px 500px 100px
             var(--heo-post-bg-accent) inset;
         }
-        .coverdiv {
-          overflow: hidden; /* 隐藏溢出部分 */
-          backface-visibility: hidden; /* 隐藏旋转后可能的边缘显示 */
-          transform-style: preserve-3d;
-        }
       `}</style>
 
       <div
@@ -58,15 +47,16 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
         {/* 文章背景图 */}
         <div
           id='post-cover-wrapper'
-          className='coverdiv lg:opacity-60 lg:translate-x-96 lg:rotate-12'>
+          style={{
+            filter: 'blur(15px)'
+          }}
+          className='coverdiv lg:opacity-50 lg:translate-x-96 lg:rotate-12'>
           <LazyImage
             id='post-cover'
-            className='w-full h-full object-cover opacity-60 max-h-[50rem] min-w-[50vw] min-h-[20rem]'
+            className='w-full h-full object-cover max-h-[50rem] min-w-[50vw] min-h-[20rem]'
             src={headerImage}
-            alt={post?.title}
           />
         </div>
-
 
         {/* 文章文字描述 */}
         <div
@@ -78,10 +68,10 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
               <>
                 <SmartLink
                   href={`/category/${post.category}`}
-                  className='md:mr-4'
+                  className='mr-4'
                   passHref
                   legacyBehavior>
-                  <div className='cursor-pointer font-sm font-bold px-3 py-1 rounded-2xl  hover:bg-white text-white bg-blue-500 dark:bg-purple-700/25 dark:backdrop-blur-xl dark:border dark:border-purple-500/40 dark:text-purple-100/90 dark:hover:bg-purple-700/35 dark:hover:border-purple-400/50 dark:shadow-[inset_0_0.5px_0_rgba(255,255,255,0.08),0_3px_6px_rgba(15,23,42,0.15)] hover:text-blue-500 transition-all duration-200 '>
+                  <div className='cursor-pointer font-sm font-bold px-3 py-1 rounded-lg hover:bg-white text-[var(--heo-color-primary-text)] bg-[var(--heo-color-primary)] dark:bg-[var(--heo-color-accent)] hover:text-[var(--heo-color-primary)] duration-200 '>
                     {post.category}
                   </div>
                 </SmartLink>
@@ -109,42 +99,49 @@ export default function PostHeader({ post, siteInfo, isDarkMode, lock }) {
           </div>
 
           {/* 文章Title */}
-          <h1 className='max-w-5xl font-bold text-3xl lg:text-5xl md:leading-snug shadow-text-md flex  justify-center md:justify-start text-center md:text-left text-white'>
+          <div className='max-w-5xl font-bold text-3xl lg:text-5xl md:leading-snug shadow-text-md flex  justify-center md:justify-start text-white'>
             {siteConfig('POST_TITLE_ICON') && (
-              <NotionIcon icon={post.pageIcon} priority />
+              <NotionIcon icon={post.pageIcon} />
             )}
             {post.title}
-          </h1>
+          </div>
 
           {/* 标题底部补充信息 */}
-          <section
-            className='mt-4 text-white text-sm font-light text-opacity-70 shadow-text-md leading-7 flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-center md:justify-start md:text-left'>
-            {!lock && (
-              <span className='inline-flex items-center gap-1 whitespace-nowrap'>
-                <WordCount wordCount={post.wordCount} readTime={post.readTime} />
-              </span>
-            )}
+          <section className='flex-wrap dark:text-gray-200 text-opacity-70 shadow-text-md flex text-sm  justify-center md:justify-start mt-4 text-white font-light leading-8'>
+            <div className='flex justify-center '>
+              {!lock && (
+                <div className='mr-2'>
+                  <WordCount
+                    wordCount={post.wordCount}
+                    readTime={post.readTime}
+                  />
+                </div>
+              )}
+              {post?.type !== 'Page' && (
+                <>
+                  <SmartLink
+                    href={`/archive#${formatDateFmt(post?.publishDate, 'yyyy-MM')}`}
+                    passHref
+                    className='pl-1 mr-2 cursor-pointer hover:underline'>
+                    <i className='fa-regular fa-calendar'></i>{' '}
+                    {post?.publishDay}
+                  </SmartLink>
+                </>
+              )}
+
+              <div className='pl-1 mr-2'>
+                <i className='fa-regular fa-calendar-check'></i>{' '}
+                {post.lastEditedDay}
+              </div>
+            </div>
+
+            {/* 阅读统计 */}
             {ANALYTICS_BUSUANZI_ENABLE && (
-              <span className='busuanzi_container_page_pv inline-flex items-center whitespace-nowrap'>
-                <i className='fa-solid fa-fire-flame-curved mr-1' />
-                <span className='busuanzi_value_page_pv' />
-              </span>
+              <div className='busuanzi_container_page_pv font-light mr-2'>
+                <i className='fa-solid fa-fire-flame-curved'></i>{' '}
+                <span className='mr-2 busuanzi_value_page_pv' />
+              </div>
             )}
-            <span className='basis-full h-0 md:basis-auto md:hidden' />
-            {post?.type !== 'Page' && (
-              <SmartLink
-                href={`/archive#${formatDateFmt(post?.publishDate, 'yyyy-MM')}`}
-                passHref
-                className='inline-flex items-center gap-1 whitespace-nowrap cursor-pointer hover:underline'>
-                <i className='fa-regular fa-calendar'></i>
-                {post?.publishDay}
-              </SmartLink>
-            )}
-            <span className='inline-flex items-center gap-1 whitespace-nowrap'>
-              <i className='fa-regular fa-pen-to-square'></i>
-              {post.lastEditedDay}
-            </span>
-            {post && <HeaderPodcastBadge post={post} />}
           </section>
         </div>
 
